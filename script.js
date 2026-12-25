@@ -1,3 +1,20 @@
+// Avatar nền trắng SVG nội tuyến (viền & bóng nhẹ nhàng cho Nam/Nữ)
+const avatarNu = "data:image/svg+xml;utf8," + encodeURIComponent(`
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+    <rect width="200" height="200" fill="#ffffff"/>
+    <circle cx="100" cy="76" r="34" fill="#fce7f3" stroke="#f472b6" stroke-width="3"/>
+    <path d="M40 176c0-33 27-56 60-56s60 23 60 56" fill="#fce7f3" stroke="#f472b6" stroke-width="3"/>
+  </svg>
+`);
+
+const avatarNam = "data:image/svg+xml;utf8," + encodeURIComponent(`
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+    <rect width="200" height="200" fill="#ffffff"/>
+    <circle cx="100" cy="76" r="34" fill="#f3f4f6" stroke="#9ca3af" stroke-width="3"/>
+    <path d="M40 176c0-33 27-56 60-56s60 23 60 56" fill="#f3f4f6" stroke="#9ca3af" stroke-width="3"/>
+  </svg>
+`);
+
 const profiles = [
   {
     id: 1,
@@ -7,7 +24,7 @@ const profiles = [
     location: "Hà Nội",
     pricePerHour: 250000,
     rating: 4.9,
-    image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80",
+    image: avatarNu,
     bio: "Vui tính, biết lắng nghe, gu thời trang nhẹ nhàng. Chụp ảnh đẹp và nói chuyện rất tự nhiên.",
     services: ["Đi cafe & Trò chuyện", "Xem phim", "Chụp ảnh sống ảo", "Dự tiệc / Sự kiện"]
   },
@@ -19,7 +36,7 @@ const profiles = [
     location: "Hà Nội",
     pricePerHour: 280000,
     rating: 4.8,
-    image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=600&q=80",
+    image: avatarNam,
     bio: "Lịch sự, ga lăng, giao tiếp tốt. Phù hợp đi dự tiệc, sự kiện công ty hoặc ra mắt gia đình.",
     services: ["Dự tiệc / Sự kiện", "Ra mắt gia đình", "Đi cafe & Trò chuyện"]
   },
@@ -28,10 +45,10 @@ const profiles = [
     name: "Thảo Vy",
     age: 21,
     gender: "Nữ",
-    location: "TP.HCM",
+    location: "Hà Nội",
     pricePerHour: 220000,
     rating: 4.9,
-    image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80",
+    image: avatarNu,
     bio: "Năng động, thích dạo phố, xem phim và chơi game cùng bạn bè. Đúng giờ và rất nhiệt tình.",
     services: ["Chơi game", "Xem phim", "Đi cafe & Trò chuyện"]
   },
@@ -40,10 +57,10 @@ const profiles = [
     name: "Quốc Bảo",
     age: 25,
     gender: "Nam",
-    location: "TP.HCM",
+    location: "Hà Nội",
     pricePerHour: 300000,
     rating: 5.0,
-    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80",
+    image: avatarNam,
     bio: "Trưởng thành, am hiểu ẩm thực và du lịch. Hỗ trợ chụp ảnh ngoại cảnh và đi tiệc sang trọng.",
     services: ["Dự tiệc / Sự kiện", "Chụp ảnh sống ảo", "Ra mắt gia đình"]
   },
@@ -52,23 +69,23 @@ const profiles = [
     name: "Khánh Linh",
     age: 23,
     gender: "Nữ",
-    location: "Đà Nẵng",
+    location: "Hà Nội",
     pricePerHour: 200000,
     rating: 4.7,
-    image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
-    bio: "Dịu dàng, am hiểu các quán cafe đẹp ở Đà Nẵng. Luôn tạo cảm giác thoải mái khi trò chuyện.",
+    image: avatarNu,
+    bio: "Dịu dàng, am hiểu các quán cafe đẹp ở Hà Nội. Luôn tạo cảm giác thoải mái khi trò chuyện.",
     services: ["Đi cafe & Trò chuyện", "Chụp ảnh sống ảo", "Xem phim"]
   },
   {
     id: 6,
-    name: "Đức Minh",
+    name: "Ng Duc",
     age: 23,
     gender: "Nam",
-    location: "Đà Nẵng",
+    location: "Hà Nội",
     pricePerHour: 230000,
     rating: 4.8,
-    image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=600&q=80",
-    bio: "Thân thiện, chơi game giỏi, biết lái xe máy đưa đón dạo phố biển cuối tuần.",
+    image: avatarNam,
+    bio: "Nhẹ nhàng dễ bắt chuyện.",
     services: ["Chơi game", "Đi cafe & Trò chuyện", "Xem phim"]
   }
 ];
@@ -128,8 +145,8 @@ function renderProfiles() {
     .map(
       (p) => `
       <div class="card">
-        <div class="card-img-wrap">
-          <img src="${p.image}" alt="${p.name}" />
+        <div class="card-img-wrap" style="background:#ffffff;">
+          <img src="${p.image}" alt="${p.name}" style="object-fit:contain; padding:10px;" />
           <div class="badge-rating">⭐ ${p.rating}</div>
         </div>
         <div class="card-body">
@@ -157,7 +174,7 @@ function openBooking(profileId) {
   if (!currentProfile) return;
 
   document.getElementById("modalProfileInfo").innerHTML = `
-    <img src="${currentProfile.image}" alt="${currentProfile.name}" />
+    <img src="${currentProfile.image}" alt="${currentProfile.name}" style="background:#fff; border:1px solid #f1d5dc;" />
     <div>
       <h3>${currentProfile.name}, ${currentProfile.age}</h3>
       <p style="color:#6b7280; font-size:0.9rem;">${currentProfile.location} • ${formatVND(currentProfile.pricePerHour)}/giờ</p>
