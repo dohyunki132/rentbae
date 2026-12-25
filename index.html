@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RentBae - Thuê Người Yêu & Bạn Đồng Hành</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Header -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="logo">💖 Rent<span>Bae</span></div>
+      <nav class="nav-links">
+        <a href="#danh-sach">Khám phá</a>
+        <a href="#cach-thuc">Cách hoạt động</a>
+        <a href="#cam-ket">An toàn</a>
+      </nav>
+      <button class="btn-outline" id="btnMyBookings">
+        Lịch đặt của tôi (<span id="bookingCount">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>Thuê người đồng hành <span>văn minh, tinh tế</span></h1>
+      <p>Đi cà phê, xem phim, dự tiệc, chụp ảnh hay ra mắt gia đình — chọn đúng người hợp gu, minh bạch giá cả và an toàn tuyệt đối.</p>
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Tìm theo tên, sở thích hoặc kỹ năng (VD: chụp ảnh, gaming, cafe...)" />
+        <select id="genderFilter">
+          <option value="all">Tất cả giới tính</option>
+          <option value="Nữ">Nữ</option>
+          <option value="Nam">Nam</option>
+        </select>
+        <select id="locationFilter">
+          <option value="all">Mọi khu vực</option>
+          <option value="Hà Nội">Hà Nội</option>
+          <option value="TP.HCM">TP.HCM</option>
+          <option value="Đà Nẵng">Đà Nẵng</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter Tags -->
+  <section class="container filter-section" id="danh-sach">
+    <div class="tag-filters" id="serviceTags">
+      <button class="tag active" data-service="all">Tất cả</button>
+      <button class="tag" data-service="Đi cafe & Trò chuyện">Đi cafe & Trò chuyện</button>
+      <button class="tag" data-service="Xem phim">Xem phim</button>
+      <button class="tag" data-service="Dự tiệc / Sự kiện">Dự tiệc / Sự kiện</button>
+      <button class="tag" data-service="Ra mắt gia đình">Ra mắt gia đình</button>
+      <button class="tag" data-service="Chụp ảnh sống ảo">Chụp ảnh sống ảo</button>
+      <button class="tag" data-service="Chơi game">Chơi game</button>
+    </div>
+
+    <!-- Profile Grid -->
+    <div class="profile-grid" id="profileGrid">
+      <!-- Render bằng JS -->
+    </div>
+  </section>
+
+  <!-- Cách hoạt động -->
+  <section class="info-section" id="cach-thuc">
+    <div class="container">
+      <h2>Cách thức hoạt động</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Chọn người hợp gu</h3>
+          <p>Lọc theo khu vực, giới tính, dịch vụ và xem đánh giá thực tế từ khách hàng trước.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Đặt lịch & Tính giá rõ ràng</h3>
+          <p>Chọn ngày giờ, thời lượng và địa điểm công cộng. Hệ thống tự động tính tổng chi phí.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Gặp gỡ văn minh</h3>
+          <p>Tận hưởng buổi hẹn thoải mái, tôn trọng ranh giới đôi bên và an toàn tuyệt đối.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="cam-ket">
+    <div class="container">
+      <p><strong>Cam kết an toàn:</strong> Chỉ hỗ trợ các hoạt động hẹn hò lành mạnh, nơi công cộng, không bao gồm các dịch vụ nhạy cảm.</p>
+      <p class="copyright">© 2026 RentBae Demo Project</p>
+    </div>
+  </footer>
+
+  <!-- Modal Đặt lịch -->
+  <div class="modal-overlay" id="bookingModal">
+    <div class="modal">
+      <button class="modal-close" id="closeBookingModal">&times;</button>
+      <div class="modal-profile" id="modalProfileInfo"></div>
+
+      <form id="bookingForm">
+        <div class="form-group">
+          <label>Dịch vụ muốn thuê</label>
+          <select id="bookingService" required></select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Ngày hẹn</label>
+            <input type="date" id="bookingDate" required />
+          </div>
+          <div class="form-group">
+            <label>Giờ bắt đầu</label>
+            <input type="time" id="bookingTime" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Số giờ thuê (tối thiểu 1 giờ)</label>
+          <input type="number" id="bookingHours" min="1" max="12" value="2" required />
+        </div>
+        <div class="form-group">
+          <label>Địa điểm gặp mặt (ưu tiên nơi công cộng)</label>
+          <input type="text" id="bookingPlace" placeholder="VD: Highlands Coffee, Vincom..." required />
+        </div>
+        <div class="form-group">
+          <label>Ghi chú thêm</label>
+          <textarea id="bookingNote" rows="2" placeholder="VD: Phong cách ăn mặc, chủ đề trò chuyện..."></textarea>
+        </div>
+
+        <div class="price-summary">
+          <span>Tạm tính:</span>
+          <strong id="totalPrice">0 đ</strong>
+        </div>
+
+        <button type="submit" class="btn-primary full-width">Xác nhận đặt lịch</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Lịch đặt của tôi -->
+  <div class="modal-overlay" id="myBookingsModal">
+    <div class="modal">
+      <button class="modal-close" id="closeMyBookingsModal">&times;</button>
+      <h3>Lịch đặt của tôi</h3>
+      <div id="myBookingsList" class="bookings-list"></div>
+    </div>
+  </div>
+
+  <!-- Toast thông báo -->
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
